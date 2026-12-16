@@ -342,3 +342,7 @@ dépend jamais. Pour l'activer, sur ce dépôt :
 L'App est installée sur `ocots-conventions` avec les permissions **Contents** et **Pull
 requests** en écriture, et rien d'autre. Un jeton d'App fait tourner la CI de la PR ouverte
 (`github.token` ne le ferait pas) et n'expire pas : rien à ajouter à `secrets-expiry.txt`.
+
+## Licence
+
+[MIT](LICENSE).

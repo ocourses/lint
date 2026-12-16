@@ -18,6 +18,10 @@ au moment du tag.
   antérieur. Sans ce relais, `TD8` et `extraire --exercices` ne voyaient plus
   les corrigés d'un cours à jour.
 
+### Ajouté
+
+- **Licence** : MIT ([`LICENSE`](LICENSE)).
+
 ---
 
 ## v0.12.0 — 2026-11-29
