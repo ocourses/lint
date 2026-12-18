@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ocourses/ocots-lint/blob/main/src/ocots_lint/schemas/extraire-1.schema.json",
+  "$id": "https://github.com/ocourses/lint/blob/main/src/ocots_lint/schemas/extraire-1.schema.json",
   "title": "ocots-lint extraire, schéma 1",
   "description": "Inventaire du polycopié pour les règles de jugement (P1, P3, P4, P7) : les boîtes et la carte des sections. Décrit, ne juge pas : aucun champ n'est un verdict. Un changement incompatible crée un schéma 2 ; un champ ajouté reste compatible.",
   "type": "object",

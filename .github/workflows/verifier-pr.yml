@@ -11,7 +11,7 @@ name: Vérifier une PR (réutilisable)
 #       paths: ["**.tex"]
 #   jobs:
 #     conventions:
-#       uses: ocourses/ocots-lint/.github/workflows/verifier-pr.yml@v0.5.1
+#       uses: ocourses/lint/.github/workflows/verifier-pr.yml@v0.5.1
 #       with:
 #         runs-on: '["self-hosted"]'     # facultatif, voir l'entrée runs-on
 #

@@ -13,7 +13,7 @@ from typing import Optional
 from ocots_lint import __version__
 from ocots_lint.regles import REGISTRE
 
-DEPOT = "https://github.com/ocourses/ocots-lint"
+DEPOT = "https://github.com/ocourses/lint"
 SCHEMA_SARIF = "https://json.schemastore.org/sarif-2.1.0.json"
 
 # Une trouvaille « signal » dit où regarder : avertissement, pas erreur.

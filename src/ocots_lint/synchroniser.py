@@ -59,7 +59,7 @@ PREFIXE_NETTOYER = "[nettoyer] "
 BRANCHE_NETTOYER = "ocots-lint/nettoyer/"
 RE_BLOC = re.compile(r"<!-- ocots-lint (\{.*?\}) -->", re.S)
 RE_REFERENCE = re.compile(r"(?<![\w/&])#(\d+)\b")
-DOC_LIMITES = "https://github.com/ocourses/ocots-lint#ce-que-loutil-garantit--et-ce-quil-ne-garantit-pas"
+DOC_LIMITES = "https://github.com/ocourses/lint#ce-que-loutil-garantit--et-ce-quil-ne-garantit-pas"
 
 
 # ------------------------------------------------------------------ modèle

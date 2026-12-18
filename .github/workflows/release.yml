@@ -68,7 +68,7 @@ jobs:
           git commit -q -am "chore: ocots-lint passe à $GITHUB_REF_NAME" -m "Refs ocourses/ocots-lint#27"
           git push -q origin "$branche"
           {
-            echo "Relais automatique de la release [$GITHUB_REF_NAME](https://github.com/ocourses/ocots-lint/releases/tag/$GITHUB_REF_NAME) d'\`ocots-lint\` (ocourses/ocots-lint#27)."
+            echo "Relais automatique de la release [$GITHUB_REF_NAME](https://github.com/ocourses/lint/releases/tag/$GITHUB_REF_NAME) d'\`ocots-lint\` (ocourses/ocots-lint#27)."
             echo
             echo "**Ce que fait cette PR** : \`OCOTS_LINT_VERSION\` passe à \`$GITHUB_REF_NAME\` dans \`bin/ocots-lint\`, et une entrée ouvre « Non publié » dans le CHANGELOG."
             echo

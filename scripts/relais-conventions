@@ -23,7 +23,7 @@ import sys
 import textwrap
 from pathlib import Path
 
-DEPOT = "https://github.com/ocourses/ocots-lint"
+DEPOT = "https://github.com/ocourses/lint"
 RE_VERSION = re.compile(r"^OCOTS_LINT_VERSION=(\S+)$", re.M)
 
 
