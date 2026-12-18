@@ -60,5 +60,5 @@ jobs:
           CHEMINS: ${{ inputs.chemins }}
           BASE: origin/${{ github.base_ref }}
         run: |
-          # shellcheck disable=SC2086 — COMMANDE et CHEMINS sont des listes
+          # shellcheck disable=SC2086  # COMMANDE et CHEMINS sont des listes
           $COMMANDE --nouvelles "$BASE" --format github $CHEMINS

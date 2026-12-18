@@ -26,6 +26,16 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uvx ruff check
 
+  workflows:
+    # actionlint (et shellcheck sur les run:) : un workflow invalide, dont
+    # verifier-pr.yml que les cours réutilisent, échoue ici et pas chez eux.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker://rhysd/actionlint:1.7.12
+        with:
+          args: -color
+
   verifier-pr:
     # Le workflow réutilisable, sur ce dépôt même : teste sa mécanique
     # (référence git, uv, annotations). Périmètre sans .tex.
