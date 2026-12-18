@@ -87,7 +87,7 @@ les règles vérifiées, mesurées seulement et non outillées. Une absence de
 trouvaille sur un TD ne signifie donc pas qu'une règle `TD*` a été vérifiée.
 
 Les règles des sites web (`WEB*`, `site.md`) ne sont pas vérifiées par cet
-outil mais par le socle `ocots-site`, dans `npm test` de chaque cours
+outil mais par le socle `site-kit`, dans `npm test` de chaque cours
 ([décision 0008](.agents/roadmap/decisions/0008-site.md)) : `couverture` les
 liste « hors ocots-lint » (`--support site` pour elles seules) et les compte à
 part ; le « Vérifié par » de chaque règle dit ce qui la contrôle.

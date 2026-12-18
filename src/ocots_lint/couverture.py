@@ -10,7 +10,7 @@ Une absence de trouvaille ne dit rien d'une règle non outillée : ce tableau
 dit, règle par règle, ce qu'on peut conclure.
 
 Les règles des sites (`WEB*`, `site.md`) sont vérifiées par le socle
-`ocots-site`, pas par cet outil (décision 0008) : elles sont listées « hors
+`site-kit`, pas par cet outil (décision 0008) : elles sont listées « hors
 ocots-lint » et comptées à part.
 
 Sortie 2 si l'outil cite une règle que ces conventions ne connaissent pas
@@ -25,7 +25,7 @@ from ocots_lint.regles import REGISTRE
 
 NON_OUTILLEE = "non outillée"
 HORS_OUTIL = "hors ocots-lint"
-AILLEURS = ("WEB",)   # vérifiées par ocots-site (décision 0008)
+AILLEURS = ("WEB",)   # vérifiées par site-kit (décision 0008)
 SUPPORTS = {
     "commun": ("C",),
     "poly": ("C", "P"),

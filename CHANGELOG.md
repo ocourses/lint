@@ -10,6 +10,7 @@ au moment du tag.
 
 ## Non publié
 
+- **Socle des sites** : `ocots-site` s'appelle désormais `site-kit` ; le README et `couverture` suivent.
 - **Dépôt renommé** : `ocourses/ocots-lint` s'appelle désormais `ocourses/lint` (ocots/agent-rules#2). Les adresses suivent : `uvx --from git+https://github.com/ocourses/lint`, l'appel `uses: ocourses/lint/.github/workflows/verifier-pr.yml@…` (un `uses:` **ne suit pas** la redirection : un cours doit changer son appel), le `$id` des schémas, `informationUri` de la sortie SARIF. La commande `ocots-lint` et le paquet `ocots_lint` gardent leur nom.
 - **Conventions renommées** : le dépôt des conventions est désormais `ocourses/conventions`. Le sous-module, le clone du workflow `amont`, le workflow `release` (le jeton d'App est limité au dépôt **par son nom** : `repositories: conventions`, sans quoi la PR de relais échouerait) et les liens des règles (`DEPOT`) suivent. La ligne d'en-tête de `couverture` dit `Conventions : ocourses/conventions vX.Y.Z` (ocots/agent-rules#2).
 - **Template renommé** : le dépôt du template est désormais `ocots/latex-template` (ocots/agent-rules#2). Le sous-module de test prend la nouvelle URL et le dossier `tests/amont/latex-template` (c'était `tests/amont/ocots-latex-template`), sur le même tag ; le workflow `amont`, `tests/README.md` et le README suivent. Outil inchangé.
