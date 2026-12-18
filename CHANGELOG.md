@@ -3,14 +3,16 @@
 # Journal des versions
 
 Format : une section par version, la plus récente en haut. La section
-« Non publié » reçoit les changements au fil des PR ; elle devient une version
-au moment du tag.
+« Non publié » reçoit les changements au fil des PR ; elle devient
+`## vX.Y.Z — AAAA-MM-JJ` dans la PR de version, dont la fusion publie la version.
 
 ---
 
 ## Non publié
 
 ### Modifié
+
+- **CI** : `actionlint` vérifie les workflows à chaque PR (un workflow invalide, dont `verifier-pr.yml` que les cours réutilisent, échoue ici). La directive `shellcheck` de `verifier-pr.yml` est corrigée : sa justification suit un `#`, plus un tiret (SC1125).
 
 - **Publication d'une version** : fusionner la PR de version suffit ; le workflow `release.yml` appelle l'action commune `ocots/agent-rules/actions/release@v0.2.0`, qui pose le tag sur le commit de merge et crée la release. Plus de tag poussé à la main ; le relais vers `ocourses/conventions` lit les notes de la release créée. La copie de `notes-de-version` est retirée : elle avait divergé des autres (elle prenait la section `v1.2.1-rc.1` pour `v1.2.1`).
 
