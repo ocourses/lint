@@ -1,4 +1,4 @@
-"""Parité avec `ocots-conventions/bin/verifier` (sprint S1), sur les fixtures.
+"""Parité avec `conventions/bin/verifier` (sprint S1), sur les fixtures.
 
 Les deux outils doivent produire la même sortie standard, la même sortie
 d'erreur et le même code de sortie.

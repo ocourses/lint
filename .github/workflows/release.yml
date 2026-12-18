@@ -27,7 +27,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
   relais:
-    # Ouvre, dans ocots-conventions, la PR qui monte OCOTS_LINT_VERSION et ouvre une
+    # Ouvre, dans ocourses/conventions, la PR qui monte OCOTS_LINT_VERSION et ouvre une
     # entrée du CHANGELOG (#27). Sans la GitHub App (variable RELAIS_APP_ID), le job est
     # sauté : la release n'en dépend pas. Un jeton d'application, contrairement à
     # github.token, fait tourner la CI de la PR ouverte.
@@ -44,10 +44,10 @@ jobs:
           app-id: ${{ vars.RELAIS_APP_ID }}
           private-key: ${{ secrets.RELAIS_APP_KEY }}
           owner: ocourses
-          repositories: ocots-conventions
+          repositories: conventions
       - uses: actions/checkout@v4
         with:
-          repository: ocourses/ocots-conventions
+          repository: ocourses/conventions
           path: conventions
           token: ${{ steps.app.outputs.token }}
       - run: scripts/notes-de-version "$GITHUB_REF_NAME" > notes.md

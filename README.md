@@ -3,7 +3,7 @@
 # `ocots-lint` — vérifier les conventions de rédaction des cours
 
 Outil d'analyse des sources LaTeX des cours `ocourses`. Il outille les règles
-de [`ocots-conventions`](https://github.com/ocourses/ocots-conventions)
+de [`ocourses/conventions`](https://github.com/ocourses/conventions)
 (comment on **rédige**) sur des documents composés avec
 [`latex-template`](https://github.com/ocots/latex-template)
 (comment on **compose**).
@@ -11,7 +11,7 @@ de [`ocots-conventions`](https://github.com/ocourses/ocots-conventions)
 | Dépôt | Question à laquelle il répond |
 |---|---|
 | `latex-template` | quelle commande, quel environnement, quel rendu ? |
-| `ocots-conventions` | quel texte autour, dans quel ordre, avec quelles notations ? |
+| `ocourses/conventions` | quel texte autour, dans quel ordre, avec quelles notations ? |
 | `ocots-lint` (ici) | le document respecte-t-il ces règles, et avec quelle garantie ? |
 
 > **État : `v0.10.0`.** Garanties, exemptions, empreintes, contrat JSON,
@@ -321,10 +321,10 @@ Tant que la version est en `0.x`, la CLI peut encore changer d'un mineur à
 l'autre. Chaque version est un tag `vX.Y.Z` avec son entrée dans
 [`CHANGELOG.md`](CHANGELOG.md).
 
-### Relais vers `ocots-conventions`
+### Relais vers `ocourses/conventions`
 
 Un tag `vX.Y.Z` poussé crée la release (`release.yml`). Le même workflow ouvre ensuite,
-dans [`ocots-conventions`](https://github.com/ocourses/ocots-conventions), la PR qui passe
+dans [`ocourses/conventions`](https://github.com/ocourses/conventions), la PR qui passe
 `OCOTS_LINT_VERSION` de `bin/ocots-lint` à cette version et ouvre une entrée du
 `CHANGELOG` (`scripts/relais-conventions`, testé). Ce qui reste à faire à la main, et quand :
 avant de fusionner, attendre la CI et relire l'entrée ; après, choisir la version des
@@ -339,7 +339,7 @@ dépend jamais. Pour l'activer, sur ce dépôt :
 | variable `RELAIS_APP_ID` | l'identifiant de l'App |
 | secret `RELAIS_APP_KEY` | sa clé privée (`.pem`) |
 
-L'App est installée sur `ocots-conventions` avec les permissions **Contents** et **Pull
+L'App est installée sur `ocourses/conventions` avec les permissions **Contents** et **Pull
 requests** en écriture, et rien d'autre. Un jeton d'App fait tourner la CI de la PR ouverte
 (`github.token` ne le ferait pas) et n'expire pas : rien à ajouter à `secrets-expiry.txt`.
 

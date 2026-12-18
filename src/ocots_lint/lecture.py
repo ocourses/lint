@@ -4,7 +4,7 @@ Toutes les règles passent par ici. Les masques gardent longueur et retours à
 la ligne : une position trouvée dans le texte masqué désigne les mêmes octets
 dans l'original, et les numéros de ligne restent justes.
 
-Porté tel quel de `ocots-conventions/bin/verifier` (sprint S1, parité). Les
+Porté tel quel de `conventions/bin/verifier` (sprint S1, parité). Les
 limites de ces masques par regex sont écrites dans `tests/fixtures/*/limites/`.
 """
 

@@ -1,7 +1,7 @@
 [project]
 name = "ocots-lint"
 version = "0.12.0"
-description = "Vérifie les conventions de rédaction ocots-conventions sur des sources LaTeX."
+description = "Vérifie les conventions de rédaction ocourses/conventions sur des sources LaTeX."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["pylatexenc>=2.10,<3"]

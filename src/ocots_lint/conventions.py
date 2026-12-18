@@ -1,4 +1,4 @@
-"""Lecture des règles de ocots-conventions : identifiants, titres, ancres.
+"""Lecture des règles de ocourses/conventions : identifiants, titres, ancres.
 
 L'outil ne recopie pas la liste des règles : il la lit dans le dépôt des
 conventions, à la version épinglée par le cours (`./conventions`).
@@ -12,7 +12,7 @@ from dataclasses import dataclass
 FICHIERS = ("communes.md", "poly.md", "slides.md", "td.md", "exam.md")
 # Lus s'ils existent : des conventions épinglées avant leur arrivée restent lisibles.
 FACULTATIFS = ("site.md",)
-DEPOT = "https://github.com/ocourses/ocots-conventions"
+DEPOT = "https://github.com/ocourses/conventions"
 
 RE_REGLE = re.compile(r"^## ((?:C|P|SL|TD|EX|WEB)\d+) — (.+?)\s*$", re.M)
 

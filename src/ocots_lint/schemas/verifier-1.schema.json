@@ -10,7 +10,7 @@
     "outil": {"const": "ocots-lint"},
     "version": {"type": "string"},
     "regles": {
-      "description": "Les vérificateurs lancés, par identifiant de règle ocots-conventions.",
+      "description": "Les vérificateurs lancés, par identifiant de règle ocourses/conventions.",
       "type": "object",
       "additionalProperties": {
         "type": "object",
