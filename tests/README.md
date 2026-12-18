@@ -46,7 +46,7 @@ erreur (`XPASS(strict)`). La fixture change alors de dossier, vers
 `test_vocabulaire.py` : la copie embarquée
 (`src/ocots_lint/donnees/vocabulaire.json`) doit être égale au
 `vocabulaire.json` du template épinglé en sous-module, sous
-`tests/amont/ocots-latex-template` — pas à la racine : un dossier
+`tests/amont/latex-template` — pas à la racine : un dossier
 `template/` à la racine serait pris pour celui d'un cours (le vocabulaire,
 mais aussi `csquotes`, y seraient lus). Monter ce sous-module, c'est
 recopier son `vocabulaire.json` dans `donnees/`.
@@ -59,10 +59,10 @@ sous-module du template à `main` et relance toute la suite, puis lance
 `[amont] …` en cas d'échec. Pour le reproduire en local :
 
 ```bash
-git -C tests/amont/ocots-latex-template fetch origin main
-git -C tests/amont/ocots-latex-template checkout FETCH_HEAD
+git -C tests/amont/latex-template fetch origin main
+git -C tests/amont/latex-template checkout FETCH_HEAD
 uv run pytest
-git -C tests/amont/ocots-latex-template checkout -   # revenir au tag épinglé
+git -C tests/amont/latex-template checkout -   # revenir au tag épinglé
 ```
 
 ## Parité (sprint S1)
