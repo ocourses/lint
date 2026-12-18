@@ -52,7 +52,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - name: Conventions à main
-        run: git clone --quiet --depth 1 https://github.com/ocourses/ocots-conventions amont-conventions
+        run: git clone --quiet --depth 1 https://github.com/ocourses/conventions amont-conventions
       - run: uv run ocots-lint couverture --conventions amont-conventions
       - name: Table des préfixes de C5
         run: uv run pytest -ra tests/test_prefixes.py

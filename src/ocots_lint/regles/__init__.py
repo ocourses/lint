@@ -1,4 +1,4 @@
-"""Registre des vérificateurs, un module par règle de ocots-conventions.
+"""Registre des vérificateurs, un module par règle de ocourses/conventions.
 
 Un vérificateur est un générateur `regle_X(racines)` qui produit des
 trouvailles `(chemin, ligne, message)`. La première ligne de sa docstring

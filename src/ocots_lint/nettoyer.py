@@ -1,4 +1,4 @@
-"""`ocots-lint nettoyer` — corrections mécaniques de ocots-conventions.
+"""`ocots-lint nettoyer` — corrections mécaniques de ocourses/conventions.
 
     ocots-lint nettoyer C4 poly/              aperçu, rien n'est écrit
     ocots-lint nettoyer C4 poly/ --appliquer  écrit les fichiers
@@ -25,7 +25,7 @@ Par défaut rien n'est écrit : l'aperçu montre chaque remplacement, en context
 **Une ligne exemptée pour la règle (`% ocots-lint: ignore C4 — …`) n'est pas
 corrigée** : l'exemption dit que la forme est voulue.
 
-Porté de `ocots-conventions/bin/nettoyer` (sprint S2, parité), puis passé
+Porté de `conventions/bin/nettoyer` (sprint S2, parité), puis passé
 sur l'arbre (S4.3).
 """
 

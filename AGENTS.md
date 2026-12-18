@@ -15,7 +15,7 @@
 - Une limite connue qu'on ne corrige pas maintenant s'écrit dans
   `tests/fixtures/<règle>/limites/` : elle reste visible et testée.
 - Ne jamais citer une règle par un nombre nu : toujours son identifiant
-  préfixé (`P2`, `C4`, `SL6`), tel qu'il figure dans `ocots-conventions`.
+  préfixé (`P2`, `C4`, `SL6`), tel qu'il figure dans `ocourses/conventions`.
 - Pas de dépendance d'exécution sans décision écrite dans
   `.agents/roadmap/decisions/`.
 

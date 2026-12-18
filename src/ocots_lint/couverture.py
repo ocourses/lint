@@ -101,7 +101,7 @@ def main(argv):
     version = conventions.version(dossier) or "version inconnue"
 
     if markdown:
-        print(f"Conventions : `ocots-conventions {version}`\n")
+        print(f"Conventions : `ocourses/conventions {version}`\n")
         print("| Règle | Titre | Outillage |")
         print("|---|---|---|")
         for r in liste:
@@ -110,7 +110,7 @@ def main(argv):
             print(f"| [`{r.ident}`]({conventions.lien(dossier, r)}) "
                   f"| {titre} | {garanties} |")
     else:
-        print(f"Conventions : ocots-conventions {version} ({dossier})\n")
+        print(f"Conventions : ocourses/conventions {version} ({dossier})\n")
         for r in liste:
             garanties = _garanties(r, table)
             titre = r.titre if len(r.titre) <= 52 else r.titre[:51] + "…"

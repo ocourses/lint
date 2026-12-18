@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prépare, dans un clone d'ocots-conventions, la montée vers une version d'ocots-lint.
+"""Prépare, dans un clone d'ocourses/conventions, la montée vers une version d'ocots-lint.
 
     scripts/relais-conventions CONVENTIONS VERSION NOTES.md
 
