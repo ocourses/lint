@@ -10,6 +10,10 @@ au moment du tag.
 
 ## Non publié
 
+### Modifié
+
+- **Publication d'une version** : fusionner la PR de version suffit ; le workflow `release.yml` appelle l'action commune `ocots/agent-rules/actions/release@v0.2.0`, qui pose le tag sur le commit de merge et crée la release. Plus de tag poussé à la main ; le relais vers `ocourses/conventions` lit les notes de la release créée. La copie de `notes-de-version` est retirée : elle avait divergé des autres (elle prenait la section `v1.2.1-rc.1` pour `v1.2.1`).
+
 - **Socle des sites** : `ocots-site` s'appelle désormais `site-kit` ; le README et `couverture` suivent.
 - **Dépôt renommé** : `ocourses/ocots-lint` s'appelle désormais `ocourses/lint` (ocots/agent-rules#2). Les adresses suivent : `uvx --from git+https://github.com/ocourses/lint`, l'appel `uses: ocourses/lint/.github/workflows/verifier-pr.yml@…` (un `uses:` **ne suit pas** la redirection : un cours doit changer son appel), le `$id` des schémas, `informationUri` de la sortie SARIF. La commande `ocots-lint` et le paquet `ocots_lint` gardent leur nom.
 - **Conventions renommées** : le dépôt des conventions est désormais `ocourses/conventions`. Le sous-module, le clone du workflow `amont`, le workflow `release` (le jeton d'App est limité au dépôt **par son nom** : `repositories: conventions`, sans quoi la PR de relais échouerait) et les liens des règles (`DEPOT`) suivent. La ligne d'en-tête de `couverture` dit `Conventions : ocourses/conventions vX.Y.Z` (ocots/agent-rules#2).
