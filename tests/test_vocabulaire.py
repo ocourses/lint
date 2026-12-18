@@ -10,7 +10,7 @@ import pytest
 from ocots_lint import cli, vocabulaire
 
 RACINE = Path(__file__).parent.parent
-DU_TEMPLATE = RACINE / "tests" / "amont" / "ocots-latex-template" / "vocabulaire.json"
+DU_TEMPLATE = RACINE / "tests" / "amont" / "latex-template" / "vocabulaire.json"
 
 
 @pytest.fixture

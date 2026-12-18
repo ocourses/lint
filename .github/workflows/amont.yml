@@ -4,7 +4,7 @@ name: Amont
 # une incompatibilité avant la release du template ou des conventions, pas
 # après (S5.5).
 #
-# - template : le sous-module tests/amont/ocots-latex-template passe à
+# - template : le sous-module tests/amont/latex-template passe à
 #   `main`, et toute la suite tourne. Échoue si le vocabulaire y est
 #   illisible, d'un schéma inconnu, ou différent de la copie embarquée
 #   (src/ocots_lint/donnees/vocabulaire.json à recopier avant la prochaine
@@ -37,9 +37,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - name: Template à main
         run: |
-          git -C tests/amont/ocots-latex-template fetch --quiet origin main
-          git -C tests/amont/ocots-latex-template checkout --quiet FETCH_HEAD
-          git -C tests/amont/ocots-latex-template log --oneline -1
+          git -C tests/amont/latex-template fetch --quiet origin main
+          git -C tests/amont/latex-template checkout --quiet FETCH_HEAD
+          git -C tests/amont/latex-template log --oneline -1
       - run: uv run pytest -ra
       - if: failure()
         uses: ./.github/actions/signaler

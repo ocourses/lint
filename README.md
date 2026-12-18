@@ -5,12 +5,12 @@
 Outil d'analyse des sources LaTeX des cours `ocourses`. Il outille les règles
 de [`ocots-conventions`](https://github.com/ocourses/ocots-conventions)
 (comment on **rédige**) sur des documents composés avec
-[`ocots-latex-template`](https://github.com/ocourses/ocots-latex-template)
+[`latex-template`](https://github.com/ocots/latex-template)
 (comment on **compose**).
 
 | Dépôt | Question à laquelle il répond |
 |---|---|
-| `ocots-latex-template` | quelle commande, quel environnement, quel rendu ? |
+| `latex-template` | quelle commande, quel environnement, quel rendu ? |
 | `ocots-conventions` | quel texte autour, dans quel ordre, avec quelles notations ? |
 | `ocots-lint` (ici) | le document respecte-t-il ces règles, et avec quelle garantie ? |
 
@@ -116,7 +116,7 @@ avertissement).
 
 **Vocabulaire du template.** L'outil ne connaît aucun nom d'environnement :
 il lit `template/vocabulaire.json` dans le dossier courant — le template que
-le cours épingle (`ocots-latex-template` ≥ `v1.2.0`) — et chaque règle
+le cours épingle (`latex-template` ≥ `v1.2.0`) — et chaque règle
 désigne des *familles* (une boîte, une remarque, un exemple…). Un
 environnement ajouté au template est vu dès que le cours monte de version.
 À défaut, l'outil lit sa copie embarquée ; il le dit sur la sortie d'erreur
