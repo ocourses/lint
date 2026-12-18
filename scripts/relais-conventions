@@ -7,11 +7,11 @@ Deux changements, les mêmes que ceux qu'on faisait à la main (#27) :
   - `OCOTS_LINT_VERSION` de `bin/ocots-lint` passe à VERSION ;
   - une entrée « `ocots-lint` passe à vX.Y.Z » ouvre la section « Non publié » du
     CHANGELOG, avec un lien vers la release et le résumé de ses notes (leur premier
-    paragraphe). NOTES.md est la sortie de `scripts/notes-de-version`.
+    paragraphe). NOTES.md porte les notes de la release (son corps sur GitHub).
 
 Ce qui reste à un humain : choisir la version des conventions (correctif, mineure ou
 majeure : une décision, pas un calcul), compléter l'entrée si l'outil change ce que
-les règles voient, fusionner, puis taguer.
+les règles voient, fusionner, puis fusionner la PR de version des conventions (qui publie).
 
 Sans effet si les conventions sont déjà à VERSION (sortie 0, rien d'écrit).
 Sortie 1 si `bin/ocots-lint` n'a pas de ligne `OCOTS_LINT_VERSION=` ou si le

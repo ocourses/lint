@@ -1,30 +1,42 @@
 name: Release
 
-# Un tag vX.Y.Z poussé crée la release GitHub, avec pour notes la section
-# « ## vX.Y.Z » du CHANGELOG. Échoue si la section manque, ou si la version
-# du paquet ne correspond pas au tag.
+# Fusionner la PR qui transforme « ## Non publié » du CHANGELOG en
+# « ## vX.Y.Z — AAAA-MM-JJ » publie la version : l'action commune
+# ocots/agent-rules/actions/release pose le tag vX.Y.Z sur le commit de main qui a
+# ajouté cette section (le merge de la PR de version) et crée la release GitHub,
+# avec la section pour notes. Avant : la version de pyproject.toml, au commit
+# tagué, doit être celle du CHANGELOG. Rien à faire sinon ; une relance après un
+# échec fait ce qui reste, jamais deux fois. Aucun tag à la main.
 
 on:
   push:
-    tags: ["v*.*.*"]
+    branches: [main]
+    paths: [CHANGELOG.md]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
-      - name: Version du paquet = tag
-        run: |
-          paquet="v$(grep -m1 '^version = ' pyproject.toml | cut -d'"' -f2)"
-          test "$paquet" = "$GITHUB_REF_NAME" || {
-            echo "pyproject.toml annonce $paquet, le tag est $GITHUB_REF_NAME"; exit 1; }
-      - run: scripts/notes-de-version "$GITHUB_REF_NAME" > notes.md
-      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md
-        env:
-          GH_TOKEN: ${{ github.token }}
+        with:
+          fetch-depth: 0
+      - id: release
+        uses: ocots/agent-rules/actions/release@v0.2.0
+        with:
+          verify: |
+            paquet="v$(git show "$TARGET:pyproject.toml" | grep -m1 '^version = ' | cut -d'"' -f2)"
+            test "$paquet" = "$TAG" || {
+              echo "pyproject.toml annonce $paquet, le CHANGELOG $TAG : le mettre à jour dans la PR de version" >&2; exit 1; }
 
   relais:
     # Ouvre, dans ocourses/conventions, la PR qui monte OCOTS_LINT_VERSION et ouvre une
@@ -32,10 +44,12 @@ jobs:
     # sauté : la release n'en dépend pas. Un jeton d'application, contrairement à
     # github.token, fait tourner la CI de la PR ouverte.
     needs: release
-    if: vars.RELAIS_APP_ID != ''
+    if: needs.release.outputs.tag != '' && vars.RELAIS_APP_ID != ''
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      TAG: ${{ needs.release.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
       - id: app
@@ -50,27 +64,30 @@ jobs:
           repository: ocourses/conventions
           path: conventions
           token: ${{ steps.app.outputs.token }}
-      - run: scripts/notes-de-version "$GITHUB_REF_NAME" > notes.md
-      - run: scripts/relais-conventions conventions "$GITHUB_REF_NAME" notes.md
+      - name: Notes de la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view "$TAG" --json body --jq .body > notes.md
+      - run: scripts/relais-conventions conventions "$TAG" notes.md
       - name: Branche, commit et PR
         working-directory: conventions
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
         run: |
-          if git diff --quiet; then echo "conventions déjà à $GITHUB_REF_NAME"; exit 0; fi
-          branche="relais/ocots-lint-$GITHUB_REF_NAME"
+          if git diff --quiet; then echo "conventions déjà à $TAG"; exit 0; fi
+          branche="relais/ocots-lint-$TAG"
           if git ls-remote --exit-code --heads origin "$branche" >/dev/null; then
             echo "::notice::la branche $branche existe déjà : relais déjà ouvert"; exit 0
           fi
           git switch -c "$branche"
           git config user.name "ocots-lint release"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -am "chore: ocots-lint passe à $GITHUB_REF_NAME" -m "Refs ocourses/ocots-lint#27"
+          git commit -q -am "chore: ocots-lint passe à $TAG" -m "Refs ocourses/ocots-lint#27"
           git push -q origin "$branche"
           {
-            echo "Relais automatique de la release [$GITHUB_REF_NAME](https://github.com/ocourses/lint/releases/tag/$GITHUB_REF_NAME) d'\`ocots-lint\` (ocourses/ocots-lint#27)."
+            echo "Relais automatique de la release [$TAG](https://github.com/ocourses/lint/releases/tag/$TAG) d'\`ocots-lint\` (ocourses/ocots-lint#27)."
             echo
-            echo "**Ce que fait cette PR** : \`OCOTS_LINT_VERSION\` passe à \`$GITHUB_REF_NAME\` dans \`bin/ocots-lint\`, et une entrée ouvre « Non publié » dans le CHANGELOG."
+            echo "**Ce que fait cette PR** : \`OCOTS_LINT_VERSION\` passe à \`$TAG\` dans \`bin/ocots-lint\`, et une entrée ouvre « Non publié » dans le CHANGELOG."
             echo
             echo "**Avant de fusionner**"
             echo "- [ ] attendre la CI (\`relais\` vérifie que la version épinglée répond) ;"
@@ -78,7 +95,7 @@ jobs:
             echo
             echo "**Après la fusion**"
             echo "La version des conventions (correctif, mineure ou majeure : une décision, pas un calcul) se choisit dans la PR \`chore(release)\` des conventions, qui renomme « Non publié » en \`## vX.Y.Z\`. Cette PR-ci ne porte aucune version."
-            echo "- [ ] fusionner la PR \`chore(release)\`, puis poser le tag \`vX.Y.Z\` sur **son** commit de merge, pas sur celui de cette PR."
+            echo "- [ ] fusionner la PR \`chore(release)\` des conventions : sa fusion publie la version, aucun tag à la main."
             echo
             echo "<details><summary>Notes de la release</summary>"
             echo
@@ -87,4 +104,4 @@ jobs:
             echo "</details>"
           } > ../corps-pr.md
           gh pr create --base main --head "$branche" \
-            --title "chore: ocots-lint passe à $GITHUB_REF_NAME" --body-file ../corps-pr.md
+            --title "chore: ocots-lint passe à $TAG" --body-file ../corps-pr.md
