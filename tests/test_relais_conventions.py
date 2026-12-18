@@ -76,7 +76,7 @@ def test_l_entree_a_le_lien_de_la_release_et_son_resume():
     ligne = relais.entree("v0.10.0", NOTES)
     assert plat(ligne).startswith(
         "- `ocots-lint` passe à [`v0.10.0`]"
-        "(https://github.com/ocourses/ocots-lint/releases/tag/v0.10.0) : Deux règles")
+        "(https://github.com/ocourses/lint/releases/tag/v0.10.0) : Deux règles")
     assert plat(ligne).endswith("trouvailles.")
 
 

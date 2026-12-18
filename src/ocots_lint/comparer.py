@@ -6,7 +6,7 @@
 Les deux fichiers sont des sorties de `verifier --format json`. Recettes :
 
     # deux versions de l'outil, sur le même cours (avant une montée de version)
-    OL=git+https://github.com/ocourses/ocots-lint
+    OL=git+https://github.com/ocourses/lint
     uvx --from $OL@v0.3.0 ocots-lint verifier --format json > avant.json
     uvx --from $OL@v0.4.0 ocots-lint verifier --format json > apres.json
 

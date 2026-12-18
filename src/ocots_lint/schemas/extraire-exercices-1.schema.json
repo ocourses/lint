@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ocourses/ocots-lint/blob/main/src/ocots_lint/schemas/extraire-exercices-1.schema.json",
+  "$id": "https://github.com/ocourses/lint/blob/main/src/ocots_lint/schemas/extraire-exercices-1.schema.json",
   "title": "ocots-lint extraire --exercices, schéma 1",
   "description": "Inventaire des exercices des TD et des examens pour les règles de jugement (TD4–TD6, EX1, EX2, EX4–EX6) : documents, consignes, parties, exercices avec leurs questions et leurs corrigés. Décrit, ne juge pas : aucun champ n'est un verdict. Un changement incompatible crée un schéma 2 ; un champ ajouté reste compatible.",
   "type": "object",

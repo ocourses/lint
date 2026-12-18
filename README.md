@@ -27,15 +27,15 @@ de [`ocourses/conventions`](https://github.com/ocourses/conventions)
 Sans installation, depuis la racine d'un cours :
 
 ```bash
-uvx --from git+https://github.com/ocourses/ocots-lint ocots-lint verifier
-uvx --from git+https://github.com/ocourses/ocots-lint ocots-lint verifier P2 poly/
-uvx --from git+https://github.com/ocourses/ocots-lint ocots-lint verifier --list
-uvx --from git+https://github.com/ocourses/ocots-lint ocots-lint verifier --mesure poly/
-uvx --from git+https://github.com/ocourses/ocots-lint ocots-lint couverture
-uvx --from git+https://github.com/ocourses/ocots-lint ocots-lint couverture --support td
-uvx --from git+https://github.com/ocourses/ocots-lint ocots-lint extraire --exercices
-uvx --from git+https://github.com/ocourses/ocots-lint ocots-lint nettoyer C4 poly/              # aperçu
-uvx --from git+https://github.com/ocourses/ocots-lint ocots-lint nettoyer C4 poly/ --appliquer  # écrit
+uvx --from git+https://github.com/ocourses/lint ocots-lint verifier
+uvx --from git+https://github.com/ocourses/lint ocots-lint verifier P2 poly/
+uvx --from git+https://github.com/ocourses/lint ocots-lint verifier --list
+uvx --from git+https://github.com/ocourses/lint ocots-lint verifier --mesure poly/
+uvx --from git+https://github.com/ocourses/lint ocots-lint couverture
+uvx --from git+https://github.com/ocourses/lint ocots-lint couverture --support td
+uvx --from git+https://github.com/ocourses/lint ocots-lint extraire --exercices
+uvx --from git+https://github.com/ocourses/lint ocots-lint nettoyer C4 poly/              # aperçu
+uvx --from git+https://github.com/ocourses/lint ocots-lint nettoyer C4 poly/ --appliquer  # écrit
 ```
 
 `verifier` **analyse** ; `nettoyer` **modifie**, et seulement pour les
@@ -51,7 +51,7 @@ exemple `attic/` pour des documents rangés. Ce fichier est le même que pour
 dossier, nommé explicitement en argument reste vérifié :
 `ocots-lint verifier attic/`.
 
-Épingler une version : `git+https://github.com/ocourses/ocots-lint@v0.10.0`.
+Épingler une version : `git+https://github.com/ocourses/lint@v0.10.0`.
 
 Sortie `1` s'il y a au moins une infraction, `2` pour un argument inconnu,
 `0` sinon — utilisable en CI.
@@ -170,7 +170,7 @@ on:
     paths: ["**.tex"]
 jobs:
   conventions:
-    uses: ocourses/ocots-lint/.github/workflows/verifier-pr.yml@v0.5.1
+    uses: ocourses/lint/.github/workflows/verifier-pr.yml@v0.5.1
     with:
       runs-on: '["self-hosted"]'   # facultatif, voir ci-dessous
 ```
@@ -194,7 +194,7 @@ suppression, avec sa raison.
 ### Avant une montée de version : `comparer`
 
 ```bash
-OL=git+https://github.com/ocourses/ocots-lint
+OL=git+https://github.com/ocourses/lint
 uvx --from $OL@v0.9.0 ocots-lint verifier --format json > avant.json
 uvx --from $OL@v0.10.0 ocots-lint verifier --format json > apres.json
 ocots-lint comparer avant.json apres.json

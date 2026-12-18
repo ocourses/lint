@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ocourses/ocots-lint/blob/main/src/ocots_lint/schemas/verifier-1.schema.json",
+  "$id": "https://github.com/ocourses/lint/blob/main/src/ocots_lint/schemas/verifier-1.schema.json",
   "title": "ocots-lint verifier --format json, schéma 1",
   "description": "Contrat entre ocots-lint et ses consommateurs (agents, scripts). Un changement incompatible crée un schéma 2 ; un champ ajouté reste compatible.",
   "type": "object",
