@@ -6,8 +6,9 @@
 Deux changements, les mêmes que ceux qu'on faisait à la main (#27) :
   - `OCOTS_LINT_VERSION` de `bin/ocots-lint` passe à VERSION ;
   - une entrée « `ocots-lint` passe à vX.Y.Z » ouvre la section « Non publié » du
-    CHANGELOG, avec un lien vers la release et le résumé de ses notes (leur premier
-    paragraphe). NOTES.md porte les notes de la release (son corps sur GitHub).
+    CHANGELOG, créée si elle manque, avec un lien vers la release et le résumé de ses
+    notes (leur premier paragraphe). NOTES.md porte les notes de la release (son corps
+    sur GitHub).
 
 Ce qui reste à un humain : choisir la version des conventions (correctif, mineure ou
 majeure : une décision, pas un calcul), compléter l'entrée si l'outil change ce que
@@ -15,7 +16,7 @@ les règles voient, fusionner, puis fusionner la PR de version des conventions (
 
 Sans effet si les conventions sont déjà à VERSION (sortie 0, rien d'écrit).
 Sortie 1 si `bin/ocots-lint` n'a pas de ligne `OCOTS_LINT_VERSION=` ou si le
-CHANGELOG n'a pas de section « Non publié ».
+CHANGELOG n'a ni section « Non publié », ni section de version.
 """
 
 import re
@@ -50,9 +51,15 @@ def entree(version, notes):
 
 
 def ajoute_entree(changelog, ligne):
-    """L'entrée en tête de « Non publié » ; None s'il n'y a pas cette section."""
+    """L'entrée en tête de « Non publié », section créée avant la dernière version si elle
+    manque (publier une version des conventions la retire) ; None sans aucune section."""
     m = re.search(r"^## Non publié\n\n", changelog, re.M)
-    return None if m is None else changelog[:m.end()] + ligne + changelog[m.end():]
+    if m:
+        return changelog[:m.end()] + ligne + changelog[m.end():]
+    m = re.search(r"^## v\d", changelog, re.M)
+    if m:
+        return f"{changelog[:m.start()]}## Non publié\n\n{ligne}\n---\n\n{changelog[m.start():]}"
+    return None
 
 
 def main(argv):
@@ -69,7 +76,7 @@ def main(argv):
     journal = dossier / "CHANGELOG.md"
     nouveau = ajoute_entree(journal.read_text(encoding="utf-8"), entree(version, notes))
     if nouveau is None:
-        print("CHANGELOG.md : pas de section « Non publié »", file=sys.stderr)
+        print("CHANGELOG.md : ni section « Non publié », ni section de version", file=sys.stderr)
         return 1
     relais.write_text(monte_relais(texte, version), encoding="utf-8")
     journal.write_text(nouveau, encoding="utf-8")
