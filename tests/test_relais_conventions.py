@@ -93,8 +93,27 @@ def test_l_entree_ouvre_la_section_non_publie():
     assert nouveau.count("## Non publié") == 1
 
 
-def test_sans_section_non_publie_rien_n_est_ajoute():
+PUBLIE = CHANGELOG.replace("## Non publié\n\n- une entrée déjà là.\n\n---\n\n", "")
+
+
+def test_sans_section_non_publie_elle_est_creee_avant_la_derniere_version():
+    # l'état du journal juste après la publication d'une version des conventions
+    assert "Non publié" not in PUBLIE
+    assert relais.ajoute_entree(PUBLIE, "- neuf.\n") == CHANGELOG.replace(
+        "- une entrée déjà là.", "- neuf.")
+
+
+def test_un_journal_sans_aucune_section_est_refuse():
     assert relais.ajoute_entree("# Journal\n", "- x\n") is None
+
+
+def test_main_juste_apres_une_version_des_conventions(tmp_path):
+    notes = depot(tmp_path, changelog=PUBLIE)
+    assert relais.main([str(tmp_path), "v0.10.0", str(notes)]) == 0
+    assert "OCOTS_LINT_VERSION=v0.10.0" in (tmp_path / "bin/ocots-lint").read_text()
+    journal = (tmp_path / "CHANGELOG.md").read_text()
+    places = [journal.index(m) for m in ("## Non publié", "v0.10.0", "## v2.9.0")]
+    assert places == sorted(places)
 
 
 def test_main_monte_la_version_et_le_journal(tmp_path, capsys):

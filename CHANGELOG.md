@@ -8,6 +8,14 @@ Format : une section par version, la plus récente en haut. La section
 
 ---
 
+## Non publié
+
+### Corrigé
+
+- **Relais vers `ocourses/conventions`** : il crée la section « Non publié » du journal des conventions quand elle manque, ce qui est le cas juste après la publication d'une de leurs versions. Il échouait, et la v0.13.0 n'y a pas été relayée.
+
+---
+
 ## v0.13.0 — 2026-12-24
 
 Le corrigé d'un cours au template v1.16.0 ou plus est de nouveau reconnu : une montée peut **faire apparaître** des trouvailles de `TD8`.
