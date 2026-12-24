@@ -8,13 +8,16 @@ Format : une section par version, la plus récente en haut. La section
 
 ---
 
-## Non publié
+## v0.13.0 — 2026-12-24
+
+Le corrigé d'un cours au template v1.16.0 ou plus est de nouveau reconnu : une montée peut **faire apparaître** des trouvailles de `TD8`.
+Le dépôt a changé de nom : un cours qui appelle `verifier-pr.yml` doit écrire `uses: ocourses/lint/…`.
 
 ### Modifié
 
 - **CI** : `actionlint` vérifie les workflows à chaque PR (un workflow invalide, dont `verifier-pr.yml` que les cours réutilisent, échoue ici). La directive `shellcheck` de `verifier-pr.yml` est corrigée : sa justification suit un `#`, plus un tiret (SC1125).
 
-- **Publication d'une version** : fusionner la PR de version suffit ; le workflow `release.yml` appelle l'action commune `ocots/agent-rules/actions/release@v0.2.0`, qui pose le tag sur le commit de merge et crée la release. Plus de tag poussé à la main ; le relais vers `ocourses/conventions` lit les notes de la release créée. La copie de `notes-de-version` est retirée : elle avait divergé des autres (elle prenait la section `v1.2.1-rc.1` pour `v1.2.1`).
+- **Publication d'une version** : fusionner la PR de version suffit ; le workflow `release.yml` appelle l'action commune `ocots/agent-rules/actions/release@v0.7.0`, qui pose le tag sur le commit de merge et crée la release. Plus de tag poussé à la main ; le relais vers `ocourses/conventions` lit les notes de la release créée. La copie de `notes-de-version` est retirée : elle avait divergé des autres (elle prenait la section `v1.2.1-rc.1` pour `v1.2.1`).
 
 - **Socle des sites** : `ocots-site` s'appelle désormais `site-kit` ; le README et `couverture` suivent.
 - **Dépôt renommé** : `ocourses/ocots-lint` s'appelle désormais `ocourses/lint` (ocots/agent-rules#2). Les adresses suivent : `uvx --from git+https://github.com/ocourses/lint`, l'appel `uses: ocourses/lint/.github/workflows/verifier-pr.yml@…` (un `uses:` **ne suit pas** la redirection : un cours doit changer son appel), le `$id` des schémas, `informationUri` de la sortie SARIF. La commande `ocots-lint` et le paquet `ocots_lint` gardent leur nom.
@@ -29,6 +32,8 @@ Format : une section par version, la plus récente en haut. La section
   les corrigés d'un cours à jour.
 
 ### Ajouté
+
+- **Règles communes** : `AGENTS.md` dit la langue du dépôt, le sous-module `rules/` apporte les règles de l'auteur, et la CI les vérifie.
 
 - **Licence** : MIT ([`LICENSE`](LICENSE)).
 
