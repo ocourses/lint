@@ -1,5 +1,9 @@
 # Instructions pour les agents
 
+Langue de ce dépôt : français.
+
+Les règles communes aux dépôts de l'auteur sont dans `rules/RULES.md` (sous-module agent-rules) : les lire d'abord.
+
 ## Avant toute modification
 
 1. Lire [`.agents/roadmap/README.md`](.agents/roadmap/README.md) : où en est

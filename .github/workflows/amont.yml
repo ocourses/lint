@@ -31,7 +31,7 @@ jobs:
   template:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
       - uses: astral-sh/setup-uv@v6
@@ -49,7 +49,7 @@ jobs:
   conventions:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v6
       - name: Conventions à main
         run: git clone --quiet --depth 1 https://github.com/ocourses/conventions amont-conventions

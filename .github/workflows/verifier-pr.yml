@@ -49,7 +49,7 @@ jobs:
   nouvelles:
     runs-on: ${{ fromJSON(inputs.runs-on || vars.OCOURSES_RUNNER || '"ubuntu-latest"') }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0              # la branche de base, pour comparer
           submodules: ${{ inputs.sous-modules }}

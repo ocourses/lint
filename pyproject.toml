@@ -25,7 +25,7 @@ xfail_strict = true
 
 [tool.ruff]
 line-length = 88
-extend-exclude = ["conventions"]
+extend-exclude = ["conventions", "rules"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "B", "I"]

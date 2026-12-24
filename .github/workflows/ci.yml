@@ -13,7 +13,7 @@ jobs:
       matrix:
         python: ["3.10", "3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true   # conventions (parité), template (vocabulaire)
       - uses: astral-sh/setup-uv@v6
@@ -22,7 +22,7 @@ jobs:
   style:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v6
       - run: uvx ruff check
 
@@ -31,7 +31,7 @@ jobs:
     # verifier-pr.yml que les cours réutilisent, échoue ici et pas chez eux.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: docker://rhysd/actionlint:1.7.12
         with:
           args: -color
@@ -44,3 +44,12 @@ jobs:
     with:
       commande: uv run ocots-lint verifier
       chemins: src
+
+  # les règles communes qu'un programme peut vérifier : langue, sous-modules épinglés, commits
+  regles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ocots/agent-rules/actions/check@v0.7.0
