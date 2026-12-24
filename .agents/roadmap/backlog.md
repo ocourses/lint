@@ -14,7 +14,7 @@ Repérées comme probablement mécaniques ; à confirmer en lisant la règle.
   dur au lieu de `\ocotslogos`) : un signal possible, mais la raison
   (QR code de mesure, chapitre 1) ne se voit pas ; reporté de S8.
 - `TD7` — plusieurs `\solution` dans un même `exercise` d'un TD (deux
-  questions disparaissaient du sujet de mesure, ocots-conventions#26) :
+  questions disparaissaient du sujet de mesure, ocourses/conventions#26) :
   aucun `\solution` au corpus depuis ; critère d'entrée, un cas réel.
 - `EX3`, second alinéa — total des `points` : le template le calcule
   désormais ; rien à vérifier sauf demande de l'auteur.
@@ -33,10 +33,6 @@ Repérées comme probablement mécaniques ; à confirmer en lisant la règle.
   consigne son verdict par empreinte de boîte, une passe suivante ne rejuge
   que ce qui a changé. Critère d'entrée : une seconde passe sur un chapitre
   déjà relu, où rejuger tout coûte.
-- Template : une famille `corrige` dans `vocabulaire.json` pour
-  `correction` et ses alias, afin de retirer `vocabulaire.CORRIGE`, seul
-  nom d'environnement en dur (décision 0009, point 4). Issue :
-  `ocots-latex-template` : ouverte, [#101](https://github.com/ocourses/ocots-latex-template/issues/101).
 - Réessai du rôle `judgment-reviewer` sur Albert avec le rôle corrigé
   (agents#43), même chapitre que S7.4 (mesure#381) : critère, aucun P4 sur
   un exemple et le point P1 trouvé.
@@ -60,17 +56,10 @@ Repérées comme probablement mécaniques ; à confirmer en lisant la règle.
   labels mesurés). Critère de retour : un cas réel que la source ne peut pas
   lire — par exemple une boîte ouverte par une macro
   (`P2/limites/boite_par_macro.tex`) trouvée dans un cours.
-- CI du template qui compile `examples/` (TeX Live dans GitHub Actions) :
-  `make check` (dont le témoin des labels dupliqués de `variants/compat`,
-  S6.5) ne tourne aujourd'hui qu'en local.
 - C5 : un renvoi écrit par une macro propre au cours
   (`\newcommand{\thmref}[1]{…\ref{#1}}`) n'est pas lu, le label est
   signalé à tort (`C5/limites/renvoi_par_macro.tex`). Aucun cours n'en
   définit (S6.2). Critère d'entrée : un cas réel.
-- Monter `ocots-lint` dans un cours en une étape : une release d'`ocots-lint`
-  ouvre d'elle-même la PR qui met à jour `OCOTS_LINT_VERSION` dans
-  `ocots-conventions/bin/` (reporté de S3). Suivi :
-  [#27](https://github.com/ocourses/ocots-lint/issues/27).
 - Transparents : un fichier **sans classe**, inclus par un transparent rangé
   hors de `slides/`, reçoit P3 (reconnaître un fichier par le document qui
   l'inclut). Non constaté au corpus (S5.4).
