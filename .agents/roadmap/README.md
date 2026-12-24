@@ -4,7 +4,7 @@
 
 ## Vision
 
-À chaque règle ajoutée à `ocots-conventions`, on peut ajouter facilement un
+À chaque règle ajoutée à `ocourses/conventions`, on peut ajouter facilement un
 vérificateur, et **savoir ce qu'il garantit** : exact, heuristique, ou simple
 mesure. L'outil ne remplace pas la relecture ; il dit *où regarder*, et, pour
 les règles qui s'y prêtent, *qu'il n'y a rien à trouver*.
@@ -21,8 +21,8 @@ les règles qui s'y prêtent, *qu'il n'y a rien à trouver*.
    lecture du document (texte, puis arbre syntaxique, puis journal de
    compilation).
 5. **Cohérence vérifiée avec les deux dépôts sources** : l'outil lit les
-   identifiants de règle dans `ocots-conventions` et le vocabulaire dans
-   `ocots-latex-template`, et le CI échoue quand ils divergent.
+   identifiants de règle dans `ocourses/conventions` et le vocabulaire dans
+   `ocots/latex-template`, et le CI échoue quand ils divergent.
 
 ## Définition de « fini » pour un sprint
 
