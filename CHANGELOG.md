@@ -8,7 +8,9 @@ Format : une section par version, la plus récente en haut. La section
 
 ---
 
-## Non publié
+## v0.13.1 — 2026-12-24
+
+Aucun changement pour les documents vérifiés : seul le relais de publication vers `ocourses/conventions` est réparé.
 
 ### Corrigé
 

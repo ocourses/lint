@@ -1,6 +1,6 @@
 [project]
 name = "ocots-lint"
-version = "0.13.0"
+version = "0.13.1"
 description = "Vérifie les conventions de rédaction ocourses/conventions sur des sources LaTeX."
 readme = "README.md"
 requires-python = ">=3.10"
