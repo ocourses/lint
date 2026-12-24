@@ -27,11 +27,11 @@ jobs:
     outputs:
       tag: ${{ steps.release.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: release
-        uses: ocots/agent-rules/actions/release@v0.2.0
+        uses: ocots/agent-rules/actions/release@v0.7.0
         with:
           verify: |
             paquet="v$(git show "$TARGET:pyproject.toml" | grep -m1 '^version = ' | cut -d'"' -f2)"
@@ -51,7 +51,7 @@ jobs:
     env:
       TAG: ${{ needs.release.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: app
         uses: actions/create-github-app-token@v1
         with:
@@ -59,7 +59,7 @@ jobs:
           private-key: ${{ secrets.RELAIS_APP_KEY }}
           owner: ocourses
           repositories: conventions
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: ocourses/conventions
           path: conventions
