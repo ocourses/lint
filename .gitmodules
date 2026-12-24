@@ -4,3 +4,6 @@
 [submodule "template"]
 	path = tests/amont/latex-template
 	url = https://github.com/ocots/latex-template
+[submodule "rules"]
+	path = rules
+	url = https://github.com/ocots/agent-rules
