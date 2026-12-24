@@ -25,7 +25,7 @@ xfail_strict = true
 
 [tool.ruff]
 line-length = 88
-extend-exclude = ["conventions", "rules"]
+extend-exclude = ["conventions", "rules", "tests/amont/latex-template"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "B", "I"]
