@@ -8,6 +8,14 @@ Format : une section par version, la plus récente en haut. La section
 
 ---
 
+## Non publié
+
+### Modifié
+
+- **Relais vers `ocourses/conventions`** : la PR vise la branche `v2`, celle des cours en LaTeX, et non plus `main`, qui passera à la version 3.
+
+---
+
 ## v0.13.1 — 2026-12-24
 
 Aucun changement pour les documents vérifiés : seul le relais de publication vers `ocourses/conventions` est réparé.
