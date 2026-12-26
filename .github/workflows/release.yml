@@ -39,7 +39,8 @@ jobs:
               echo "pyproject.toml annonce $paquet, le CHANGELOG $TAG : le mettre à jour dans la PR de version" >&2; exit 1; }
 
   relais:
-    # Ouvre, dans ocourses/conventions, la PR qui monte OCOTS_LINT_VERSION et ouvre une
+    # Ouvre, dans ocourses/conventions, sur la branche v2 (les cours en LaTeX, les seuls
+    # que l'outil vérifie), la PR qui monte OCOTS_LINT_VERSION et ouvre une
     # entrée du CHANGELOG (#27). Sans la GitHub App (variable RELAIS_APP_ID), le job est
     # sauté : la release n'en dépend pas. Un jeton d'application, contrairement à
     # github.token, fait tourner la CI de la PR ouverte.
@@ -62,6 +63,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: ocourses/conventions
+          ref: v2
           path: conventions
           token: ${{ steps.app.outputs.token }}
       - name: Notes de la release
@@ -94,7 +96,7 @@ jobs:
             echo "- [ ] relire l'entrée du CHANGELOG : elle reprend les notes de la release, complétez-la si l'outil change ce que disent les règles."
             echo
             echo "**Après la fusion**"
-            echo "La version des conventions (correctif, mineure ou majeure : une décision, pas un calcul) se choisit dans la PR \`chore(release)\` des conventions, qui renomme « Non publié » en \`## vX.Y.Z\`. Cette PR-ci ne porte aucune version."
+            echo "La version des conventions (correctif, mineure ou majeure : une décision, pas un calcul) se choisit dans la PR \`chore(release)\` des conventions, sur leur branche \`v2\`, qui renomme « Non publié » en \`## vX.Y.Z\`. Cette PR-ci ne porte aucune version."
             echo "- [ ] fusionner la PR \`chore(release)\` des conventions : sa fusion publie la version, aucun tag à la main."
             echo
             echo "<details><summary>Notes de la release</summary>"
@@ -103,5 +105,5 @@ jobs:
             echo
             echo "</details>"
           } > ../corps-pr.md
-          gh pr create --base main --head "$branche" \
+          gh pr create --base v2 --head "$branche" \
             --title "chore: ocots-lint passe à $TAG" --body-file ../corps-pr.md

@@ -330,12 +330,13 @@ release, avec la section du CHANGELOG pour notes. Aucun tag à la main.
 ### Relais vers `ocourses/conventions`
 
 La release créée (`release.yml`), le même workflow ouvre ensuite,
-dans [`ocourses/conventions`](https://github.com/ocourses/conventions), la PR qui passe
+dans [`ocourses/conventions`](https://github.com/ocourses/conventions), sur la branche `v2`
+(celle des cours en LaTeX, les seuls que l'outil vérifie), la PR qui passe
 `OCOTS_LINT_VERSION` de `bin/ocots-lint` à cette version et ouvre une entrée du
 `CHANGELOG` (`scripts/relais-conventions`, testé). Ce qui reste à faire à la main, et quand :
 avant de fusionner, attendre la CI et relire l'entrée ; après, choisir la version des
-conventions dans leur PR `chore(release)` (la PR du bot n'en porte aucune) : sa fusion publie
-la version.
+conventions dans leur PR `chore(release)`, elle aussi sur `v2` (la PR du bot n'en porte
+aucune) : sa fusion publie la version.
 
 Le job `relais` est **sauté** tant que la GitHub App n'est pas configurée : la release n'en
 dépend jamais. Pour l'activer, sur ce dépôt :
