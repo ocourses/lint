@@ -12,6 +12,7 @@ Format : une section par version, la plus récente en haut. La section
 
 ### Modifié
 
+- **`couverture` avec des conventions en version 3** : elle s'arrête (sortie 2) et dit que `ocots-lint` sert aux cours en LaTeX, en version 2, et que `doc-engine` vérifie les cours en Quarto. Elle affichait « 0 règles ». Rien ne change avec la version 2. Le README dit aussi que l'outil ne lit pas les `.qmd` (#105).
 - **Relais vers `ocourses/conventions`** : la PR vise la branche `v2`, celle des cours en LaTeX, et non plus `main`, qui passera à la version 3.
 
 ---

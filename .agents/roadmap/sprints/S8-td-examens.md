@@ -118,6 +118,12 @@ pour le polycopié. Suivi : [#70](https://github.com/ocourses/ocots-lint/issues/
   corrigé d'un exercice sans question, que TD8 permet (corrigé). Reste :
   comparer ces rapports au jugement de l'auteur, puis l'essai sur Albert.
 
+- 2026-12-26 — #70 fermée à la demande de l'auteur : les nouveaux cours
+  sont en Quarto. Restent non faits, sans suite prévue : la comparaison
+  des rapports de S8.7 au jugement de l'auteur, l'essai sur Albert, et la
+  montée des quatre cours (S8.8 ; leurs conventions épinglent encore un
+  `ocots-lint` antérieur à `v0.12.0`).
+
 ## Bilan d'étape (2026-10-28, avant S8.7 et S8.8)
 
 **Livré dans #90** : `TD8` (exact), `TD3`, `EX3`, `SL8` (heuristiques),

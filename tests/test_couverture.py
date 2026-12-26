@@ -117,6 +117,21 @@ def test_conventions_introuvables(tmp_path, capsys):
     assert "conventions introuvables" in capsys.readouterr().err
 
 
+def test_conventions_v3_renvoie_au_moteur(tmp_path, capsys):
+    # Titres de niveau 3 en version 3 : l'outil affichait « 0 règles ».
+    dossier = conventions_fictives(tmp_path)
+    for fichier in FICHIERS:
+        page = tmp_path / fichier
+        page.write_text(page.read_text(encoding="utf-8").replace("## ", "### "),
+                        encoding="utf-8")
+    assert couverture.main(["--conventions", dossier]) == 2
+    sortie = capsys.readouterr()
+    assert sortie.out == ""
+    assert "0 règles" not in sortie.err
+    for attendu in ("version 3", "LaTeX", "branche v2", "ocots/doc-engine"):
+        assert attendu in sortie.err
+
+
 def test_argument_inconnu(capsys):
     assert couverture.main(["--inconnu"]) == 2
     assert "argument inconnu" in capsys.readouterr().err

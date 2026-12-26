@@ -15,6 +15,8 @@ ocots-lint » et comptées à part.
 
 Sortie 2 si l'outil cite une règle que ces conventions ne connaissent pas
 (renumérotation, retrait) : ses résultats n'y seraient pas interprétables.
+Sortie 2 aussi, avec un message, pour des conventions en version 3 : elles
+sont pour les cours en Quarto, que le moteur `doc-engine` vérifie.
 """
 
 import sys
@@ -89,7 +91,8 @@ def main(argv):
     try:
         chemin, markdown, support = _options(argv)
         dossier = conventions.trouver(chemin)
-    except (ValueError, conventions.ConventionsIntrouvables) as e:
+    except (ValueError, conventions.ConventionsIntrouvables,
+            conventions.ConventionsQuarto) as e:
         print(e, file=sys.stderr)
         return 2
 

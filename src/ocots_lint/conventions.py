@@ -13,12 +13,19 @@ FICHIERS = ("communes.md", "poly.md", "slides.md", "td.md", "exam.md")
 # Lus s'ils existent : des conventions épinglées avant leur arrivée restent lisibles.
 FACULTATIFS = ("site.md",)
 DEPOT = "https://github.com/ocourses/conventions"
+MOTEUR = "https://github.com/ocots/doc-engine"
 
 RE_REGLE = re.compile(r"^## ((?:C|P|SL|TD|EX|WEB)\d+) — (.+?)\s*$", re.M)
+# Depuis la version 3 (cours en Quarto), une règle est un titre de niveau 3.
+RE_REGLE_V3 = re.compile(r"^### C\d+ — ", re.M)
 
 
 class ConventionsIntrouvables(Exception):
     pass
+
+
+class ConventionsQuarto(Exception):
+    """Des conventions en version 3 ou plus : elles ne sont pas pour cet outil."""
 
 
 @dataclass(frozen=True)
@@ -48,6 +55,14 @@ def trouver(chemin=None):
         raise ConventionsIntrouvables(
             f"conventions introuvables dans « {dossier} » "
             f"(attendu : {', '.join(FICHIERS)}) — préciser --conventions CHEMIN")
+    with open(os.path.join(dossier, "communes.md"), encoding="utf-8") as fh:
+        communes = fh.read()
+    if RE_REGLE_V3.search(communes) and not RE_REGLE.search(communes):
+        raise ConventionsQuarto(
+            f"les conventions de « {dossier} » sont en version 3 ou plus, pour les "
+            "cours en Quarto. ocots-lint vérifie les cours en LaTeX, qui suivent la "
+            f"version 2 (branche v2 de {DEPOT}). Les sources d'un cours en Quarto "
+            f"sont vérifiées à la construction par son moteur : {MOTEUR}")
     return dossier
 
 
