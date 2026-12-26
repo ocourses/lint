@@ -63,7 +63,7 @@ AMONT = os.environ.get("OCOTS_LINT_AMONT_CONVENTIONS")
 
 
 @pytest.mark.skipif(not AMONT, reason="OCOTS_LINT_AMONT_CONVENTIONS non défini "
-                    "(workflow amont : conventions à main)")
+                    "(workflow amont : conventions v2)")
 def test_copie_embarquee_a_jour():
     """La copie embarquée est celle des conventions : à recopier sinon
     (`donnees/prefixes.json`) avant la prochaine release."""

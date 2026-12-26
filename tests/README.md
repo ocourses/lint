@@ -51,12 +51,13 @@ erreur (`XPASS(strict)`). La fixture change alors de dossier, vers
 mais aussi `csquotes`, y seraient lus). Monter ce sous-module, c'est
 recopier son `vocabulaire.json` dans `donnees/`.
 
-### Contre le `main` des dépôts amont
+### Contre l'état courant des dépôts amont
 
 Le workflow `amont.yml` (chaque lundi, ou à la demande) fait passer le
 sous-module du template à `main` et relance toute la suite, puis lance
-`couverture` sur le `main` des conventions. Il ouvre une issue
-`[amont] …` en cas d'échec. Pour le reproduire en local :
+`couverture` et `test_prefixes.py` sur la version 2 des conventions, celle des
+cours en LaTeX : leur branche `v2` si elle existe, sinon `main`. Il ouvre une
+issue `[amont] …` en cas d'échec. Pour le reproduire en local :
 
 ```bash
 git -C tests/amont/latex-template fetch origin main
