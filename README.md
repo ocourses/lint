@@ -14,6 +14,11 @@ de [`ocourses/conventions`](https://github.com/ocourses/conventions)
 | `ocourses/conventions` | quel texte autour, dans quel ordre, avec quelles notations ? |
 | `ocots-lint` (ici) | le document respecte-t-il ces règles, et avec quelle garantie ? |
 
+**Pour les cours en LaTeX seulement**, qui suivent la version 2 des conventions
+(branche [`v2`](https://github.com/ocourses/conventions/tree/v2)). Un cours en Quarto suit
+la version 3, et son moteur, [`doc-engine`](https://github.com/ocots/doc-engine), vérifie
+ses sources à la construction : `ocots-lint` ne lit pas les fichiers `.qmd`.
+
 > **État : `v0.13.1`.** Garanties, exemptions, empreintes, contrat JSON,
 > `synchroniser`, `comparer`, vérification des PR, lecture par arbre
 > syntaxique, vocabulaire lu dans le template, labels et renvois croisés
