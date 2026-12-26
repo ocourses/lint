@@ -11,7 +11,7 @@ Le processus hebdomadaire des cours enchaîne un détecteur en bash
 fichier à partir de la sortie texte de `verifier`, puis deux agents à modèle :
 `conventions-reviewer` trie, `conventions-fixer` corrige.
 
-Défauts constatés (détail dans [S3](../sprints/S3-processus.md)) : contrat
+Défauts constatés (détail dans [S3](../archive/S3-processus.md)) : contrat
 texte implicite, trouvailles rejetées qui reviennent chaque semaine,
 avertissements perdus, garanties ignorées, montées de version sans préavis,
 rien sur les PR, et un détecteur non testé où deux bugs ont été trouvés en

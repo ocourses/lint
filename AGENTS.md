@@ -40,4 +40,5 @@ uvx ruff check
 - Toute PR qui change le comportement visible ajoute une entrée à la section
   « Non publié » de `CHANGELOG.md`.
 - En fin de sprint : cocher les stories, écrire le bilan dans le fichier du
-  sprint, mettre à jour l'état dans `.agents/roadmap/README.md`.
+  sprint, mettre à jour l'état dans `.agents/roadmap/README.md`, puis ranger ce
+  fichier dans `.agents/roadmap/archive/`.

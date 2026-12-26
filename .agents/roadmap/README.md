@@ -37,15 +37,19 @@ les règles qui s'y prêtent, *qu'il n'y a rien à trouver*.
 
 | Sprint | Objectif | Version | État |
 |---|---|---|---|
-| [S0](sprints/S0-versions.md) | SemVer et releases pour le template et les conventions | — | fini |
-| [S1](sprints/S1-parite.md) | l'outil reproduit `bin/verifier` à l'identique, avec des tests | `v0.1.0` | fini |
-| [S2](sprints/S2-registre.md) | registre des vérificateurs, garanties, couverture, exemptions | `v0.2.0` | fini |
-| [S3](sprints/S3-processus.md) | le processus hebdomadaire repose sur `ocots-lint` : empreintes, exemptions dans la boucle, aiguillage par garantie | `v0.3.0`, `v0.4.0`, `v0.4.1` | fini |
-| [S4](sprints/S4-arbre.md) | lecture par arbre syntaxique ; les limites de P2 et C4 tombent | `v0.5.0` | fini |
-| [S5](sprints/S5-vocabulaire.md) | le vocabulaire des boîtes vient du template | `v0.6.0` | fini |
-| [S6](sprints/S6-journal.md) | labels et renvois (C5, P12), croisés sur tout le cours | `v0.7.0` | fini |
-| [S7](sprints/S7-extraction.md) | extraction pour les règles de jugement | `v0.8.0` | fini |
+| [S0](archive/S0-versions.md) | SemVer et releases pour le template et les conventions | — | fini |
+| [S1](archive/S1-parite.md) | l'outil reproduit `bin/verifier` à l'identique, avec des tests | `v0.1.0` | fini |
+| [S2](archive/S2-registre.md) | registre des vérificateurs, garanties, couverture, exemptions | `v0.2.0` | fini |
+| [S3](archive/S3-processus.md) | le processus hebdomadaire repose sur `ocots-lint` : empreintes, exemptions dans la boucle, aiguillage par garantie | `v0.3.0`, `v0.4.0`, `v0.4.1` | fini |
+| [S4](archive/S4-arbre.md) | lecture par arbre syntaxique ; les limites de P2 et C4 tombent | `v0.5.0` | fini |
+| [S5](archive/S5-vocabulaire.md) | le vocabulaire des boîtes vient du template | `v0.6.0` | fini |
+| [S6](archive/S6-journal.md) | labels et renvois (C5, P12), croisés sur tout le cours | `v0.7.0` | fini |
+| [S7](archive/S7-extraction.md) | extraction pour les règles de jugement | `v0.8.0` | fini |
 | [S8](sprints/S8-td-examens.md) | TD, examens et transparents : règles mécaniques et extraction | `v0.12.0` | en cours |
+
+Les sprints finis sont rangés dans `archive/` : ils se lisent pour comprendre
+un choix passé, pas pour commencer une tâche. `sprints/` ne garde que le sprint
+en cours.
 
 Les stories non planifiées vivent dans [`backlog.md`](backlog.md). Les choix
 durables et leur pourquoi, dans [`decisions/`](decisions/).
