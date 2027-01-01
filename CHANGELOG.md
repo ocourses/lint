@@ -8,7 +8,7 @@ Format : une section par version, la plus récente en haut. La section
 
 ---
 
-## Non publié
+## v0.13.2 — 2027-01-01
 
 ### Modifié
 

@@ -19,7 +19,7 @@ de [`ocourses/conventions`](https://github.com/ocourses/conventions)
 la version 3, et son moteur, [`doc-engine`](https://github.com/ocots/doc-engine), vérifie
 ses sources à la construction : `ocots-lint` ne lit pas les fichiers `.qmd`.
 
-> **État : `v0.13.1`.** Garanties, exemptions, empreintes, contrat JSON,
+> **État : `v0.13.2`.** Garanties, exemptions, empreintes, contrat JSON,
 > `synchroniser`, `comparer`, vérification des PR, lecture par arbre
 > syntaxique, vocabulaire lu dans le template, labels et renvois croisés
 > sur tout le cours, extraction pour les règles de jugement (polycopié, TD, examens), exclusions
@@ -56,7 +56,7 @@ exemple `attic/` pour des documents rangés. Ce fichier est le même que pour
 dossier, nommé explicitement en argument reste vérifié :
 `ocots-lint verifier attic/`.
 
-Épingler une version : `git+https://github.com/ocourses/lint@v0.13.1`.
+Épingler une version : `git+https://github.com/ocourses/lint@v0.13.2`.
 
 Sortie `1` s'il y a au moins une infraction, `2` pour un argument inconnu,
 `0` sinon — utilisable en CI.
@@ -200,8 +200,8 @@ suppression, avec sa raison.
 
 ```bash
 OL=git+https://github.com/ocourses/lint
-uvx --from $OL@v0.13.0 ocots-lint verifier --format json > avant.json
-uvx --from $OL@v0.13.1 ocots-lint verifier --format json > apres.json
+uvx --from $OL@v0.13.1 ocots-lint verifier --format json > avant.json
+uvx --from $OL@v0.13.2 ocots-lint verifier --format json > apres.json
 ocots-lint comparer avant.json apres.json
 ```
 
